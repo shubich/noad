@@ -10,7 +10,12 @@
     );
   }
   if (/(^|\.)youtube\.com$/.test(location.hostname)) {
-    builtIn.push('ytd-display-ad-renderer', 'ytd-promoted-sparkles-web-renderer');
+    builtIn.push(
+      'ytd-display-ad-renderer',
+      'ytd-promoted-sparkles-web-renderer',
+      'ytd-search ytd-search-pyv-renderer',
+      'ytd-rich-item-renderer:has(> ytd-ad-slot-renderer)',
+    );
   }
   const sheet = new CSSStyleSheet();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
