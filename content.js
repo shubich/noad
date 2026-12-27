@@ -12,6 +12,9 @@
   if (/(^|\.)youtube\.com$/.test(location.hostname)) {
     builtIn.push('ytd-display-ad-renderer', 'ytd-promoted-sparkles-web-renderer');
   }
+  if (location.hostname === 'www.onliner.by') {
+    builtIn.push('#js-pm.b-main-page-parimatch-layer > div.b-main-page-background');
+  }
 
   const sheet = new CSSStyleSheet();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];

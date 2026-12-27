@@ -40,5 +40,5 @@ async function init() {
 
 void init().catch((error) => {
   console.error('Noad:', error);
-  status.textContent = 'Откройте страницу Яндекса, Google или YouTube. Если она уже открыта, обновите её.';
+  status.textContent = 'Откройте страницу Яндекса, Google, YouTube или Onlíner. Если она уже открыта, обновите её.';
 });

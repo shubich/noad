@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Noad",
   "version": "0.1.0",
-  "description": "Скрывает рекламу и элементы, выбранные на сайтах Яндекса, Google и YouTube.",
+  "description": "Скрывает рекламу и выбранные элементы на сайтах Яндекса, Google, YouTube и Onlíner.",
   "permissions": ["storage", "declarativeNetRequest"],
   "action": {
     "default_title": "Noad",
@@ -16,7 +16,8 @@
         "https://*.ya.ru/*",
         "https://*.google.com/*",
         "https://*.google.ru/*",
-        "https://*.youtube.com/*"
+        "https://*.youtube.com/*",
+        "https://www.onliner.by/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
