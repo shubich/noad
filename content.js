@@ -30,14 +30,13 @@
   const hide = (selectors) => sheet.replaceSync(
     selectors.map((selector) => `${selector} { display: none !important; }`).join('\n'),
   );
-  const pageKey = () => `hidden:${location.hostname}${location.pathname}`;
-  const savedRules = async (key) => (await chrome.storage.local.get(key))[key] ?? [];
+  const pageKey = () => noadRules.keyFor(location);
   const report = (error) => console.error('Noad:', error);
   let refreshId = 0;
 
   async function refresh() {
     const id = ++refreshId;
-    const selectors = await savedRules(pageKey());
+    const selectors = await noadRules.get(pageKey());
     if (id === refreshId) hide([...builtIn, ...selectors]);
   }
 
@@ -245,7 +244,7 @@
         if (!canPick(target)) return;
         const selector = selectorFor(target);
         stopPicker();
-        void addRule(key, selector).catch((error) => {
+        void noadRules.add(key, selector).catch((error) => {
           report(error);
           setTimeout(notify('Noad: не удалось сохранить правило.'), 4000);
         });
@@ -253,31 +252,20 @@
     }
   }
 
-  async function addRule(key, selector) {
-    const selectors = await savedRules(key);
-    if (!selectors.includes(selector)) {
-      await chrome.storage.local.set({ [key]: [...selectors, selector] });
-    }
-  }
-
-  async function handle(command) {
+  async function handle({ noad: command, selector: input }) {
     if (command === 'pick') {
       startPicker();
       return {};
     }
     const key = pageKey();
-    const selectors = await savedRules(key);
-    if (command === 'undo' && selectors.length) {
-      if (selectors.length === 1) await chrome.storage.local.remove(key);
-      else await chrome.storage.local.set({ [key]: selectors.slice(0, -1) });
-      return { count: selectors.length - 1 };
-    }
-    return { count: selectors.length };
+    if (command === 'add') return noadRules.add(key, input);
+    if (command === 'undo') return noadRules.undo(key);
+    return { count: (await noadRules.get(key)).length };
   }
 
   chrome.runtime.onMessage.addListener((message, _sender, reply) => {
-    if (!['pick', 'undo', 'status'].includes(message?.noad)) return false;
-    handle(message.noad).then(reply, (error) => {
+    if (!['pick', 'add', 'undo', 'status'].includes(message?.noad)) return false;
+    handle(message).then(reply, (error) => {
       report(error);
       reply({ error: error.message });
     });

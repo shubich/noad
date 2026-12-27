@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light dark;
+  font: 16px system-ui;
+}
+
+main {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+fieldset, .rule-group {
+  border: 1px solid GrayText;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 0 12px;
+}
+
+input, button {
+  padding: 6px 8px;
+  font: inherit;
+}
+
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.rule-group h3, .rule-group code {
+  overflow-wrap: anywhere;
+}
+
+.rule-group h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.rule-group ul {
+  padding-inline-start: 24px;
+  margin: 0;
+}
+
+.rule-group li + li {
+  margin-top: 12px;
+}
+
+.rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}

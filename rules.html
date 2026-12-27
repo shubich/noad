@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noad · Каталог правил</title>
+  <link rel="stylesheet" href="rules.css">
+  <script src="rules-store.js" defer></script>
+  <script src="rules.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Каталог правил Noad</h1>
+    <p>Здесь собраны ручные правила скрытия, в том числе созданные кликом. Встроенные правила не меняются.</p>
+    <form id="rule-form">
+      <fieldset id="rule-fields">
+        <legend id="form-title">Новое правило</legend>
+        <label for="page">Адрес страницы</label>
+        <input id="page" type="url" placeholder="https://www.youtube.com/results" required>
+        <label for="selector">CSS-селектор</label>
+        <input id="selector" type="text" placeholder=".ad-banner" spellcheck="false" autocomplete="off" required>
+        <button id="save-rule" type="submit">Добавить правило</button>
+        <button id="cancel-edit" type="button" hidden>Отменить редактирование</button>
+      </fieldset>
+    </form>
+    <p id="status" role="status"></p>
+    <section aria-labelledby="rules-title">
+      <h2 id="rules-title">Сохранённые правила</h2>
+      <div id="rules-list">Загружаем правила…</div>
+    </section>
+  </main>
+</body>
+</html>

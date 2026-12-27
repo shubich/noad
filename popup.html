@@ -9,7 +9,13 @@
 <body>
   <h1>Noad</h1>
   <button id="pick" disabled>Скрыть элемент на странице</button>
+  <form id="selector-form">
+    <label for="selector">CSS-селектор</label>
+    <input id="selector" type="text" placeholder=".ad-banner" spellcheck="false" autocomplete="off" disabled>
+    <button id="add-selector" type="submit" disabled>Добавить селектор</button>
+  </form>
   <button id="undo" disabled>Отменить последнее скрытие</button>
+  <button id="open-rules">Каталог правил</button>
   <p id="status" role="status">Проверяем страницу…</p>
 </body>
 </html>

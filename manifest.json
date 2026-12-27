@@ -18,6 +18,10 @@
     },
     "default_popup": "popup.html"
   },
+  "options_ui": {
+    "page": "rules.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
       "matches": [
@@ -30,7 +34,7 @@
         "https://www.onliner.by/*",
         "https://*.drive2.ru/*"
       ],
-      "js": ["content.js"],
+      "js": ["rules-store.js", "content.js"],
       "run_at": "document_start"
     },
     {
