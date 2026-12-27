@@ -3,7 +3,8 @@
   "name": "Noad",
   "version": "0.1.0",
   "description": "Блокирует запросы к рекламным сетям и скрывает выбранные элементы на Яндексе, Google, YouTube и Onlíner.",
-  "permissions": ["storage", "declarativeNetRequest"],
+  "permissions": ["storage", "declarativeNetRequest", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
   "action": {
     "default_title": "Noad",
     "default_popup": "popup.html"

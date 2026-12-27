@@ -19,6 +19,7 @@
       'ytd-watch-flexy #related [data-noad-sponsored]',
     );
     hideSponsoredRecommendations();
+    autoSkipYouTubeAds();
   }
   const sheet = new CSSStyleSheet();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
@@ -90,6 +91,49 @@
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'],
     });
     update();
+  }
+
+  function autoSkipYouTubeAds() {
+    let pending = false;
+    let clicked;
+    const observer = new MutationObserver(checkPlayer);
+    observer.observe(document, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'disabled', 'aria-disabled', 'hidden', 'style'],
+    });
+
+    function checkPlayer() {
+      const player = document.getElementById('movie_player');
+      if (!player?.matches('.ad-showing, .ad-interrupting')) {
+        clicked = undefined;
+        return;
+      }
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const currentPlayer = document.getElementById('movie_player');
+        const buttons = currentPlayer?.matches('.ad-showing, .ad-interrupting')
+          ? currentPlayer.querySelectorAll(
+            'button:is(.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern)',
+          )
+          : [];
+        const button = Array.from(buttons).find((candidate) =>
+          !candidate.disabled && candidate.getAttribute('aria-disabled') !== 'true'
+          && candidate.getClientRects().length && getComputedStyle(candidate).visibility === 'visible');
+        if (!button) {
+          clicked = undefined;
+          return;
+        }
+        if (button === clicked) return;
+        clicked = button;
+        button.click();
+      });
+    }
+
+    checkPlayer();
   }
 
   function selectorFor(element) {
