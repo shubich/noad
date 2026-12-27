@@ -4,6 +4,9 @@
     builtIn.push(
       'div[class*="AppMoneySidebarEcom_wrap__"]:has([id^="adv_"])',
       'article[class*="AppMoney_wrap__"] > [id^="adv_"][class*="AppMoney_container__"]',
+      'article[class*="AppMoney_wrap__"]:has(> [id^="money-top-"][class*="AppMoney_container__"])',
+      'div[class*="MainPage_moneyContainer__"]:has(> article[class*="AppMoney_wrap__"]:only-child > [id^="money-top-"][class*="AppMoney_container__"])',
+      'li[class*="AppForecastMoney_wrap__"]:has(> article[class*="AppMoney_wrap__"] > :is([id^="money-middle_up-"], [id^="money-middle_down-"])[class*="AppMoney_container__"])',
     );
   }
   if (/(^|\.)youtube\.com$/.test(location.hostname)) {
