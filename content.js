@@ -1,5 +1,5 @@
 (() => {
-  const builtIn = [];
+  const builtIn = [noadWordFilter.hideSelector];
   if (/(^|\.)(yandex\.(ru|com)|ya\.ru)$/.test(location.hostname)) {
     builtIn.push(
       'div[class*="AppMoneySidebarEcom_wrap__"]:has([id^="adv_"])',
@@ -36,18 +36,22 @@
 
   async function refresh() {
     const id = ++refreshId;
-    const selectors = await noadRules.get(pageKey());
-    if (id === refreshId) hide([...builtIn, ...selectors]);
+    const { selectors, words } = await noadRules.getPageRules(location);
+    if (id !== refreshId) return;
+    hide([...builtIn, ...selectors]);
+    noadWordFilter.setRules(words);
   }
 
   hide(builtIn);
   void refresh().catch(report);
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && Object.hasOwn(changes, pageKey())) void refresh().catch(report);
+    if (area === 'local' && (Object.hasOwn(changes, pageKey())
+      || Object.hasOwn(changes, noadRules.keyFor(location, 'words')))) void refresh().catch(report);
   });
   navigation.addEventListener('currententrychange', () => {
     stopPicker?.();
     hide(builtIn);
+    noadWordFilter.setRules([]);
     void refresh().catch(report);
   });
 
@@ -257,14 +261,19 @@
       startPicker();
       return {};
     }
-    const key = pageKey();
-    if (command === 'add') return noadRules.add(key, input);
-    if (command === 'undo') return noadRules.undo(key);
-    return { count: (await noadRules.get(key)).length };
+    const url = new URL(location.href);
+    let added;
+    if (command === 'add' || command === 'add-words') {
+      const kind = command === 'add-words' ? 'words' : 'css';
+      ({ added } = await noadRules.add(noadRules.keyFor(url, kind), input));
+    }
+    if (command === 'undo') await noadRules.undo(noadRules.keyFor(url));
+    const { selectors, words } = await noadRules.getPageRules(url);
+    return { count: selectors.length + words.length, cssCount: selectors.length, added };
   }
 
   chrome.runtime.onMessage.addListener((message, _sender, reply) => {
-    if (!['pick', 'add', 'undo', 'status'].includes(message?.noad)) return false;
+    if (!['pick', 'add', 'add-words', 'undo', 'status'].includes(message?.noad)) return false;
     handle(message).then(reply, (error) => {
       report(error);
       reply({ error: error.message });

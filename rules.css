@@ -47,9 +47,19 @@ legend, .catalog-list h2 {
   font-weight: 750;
 }
 
-.editor input {
+.editor input, .editor select, .editor textarea {
   display: block;
   margin: 4px 0 12px;
+}
+
+.editor textarea {
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.editor .hint {
+  font-size: .85rem;
+  margin-bottom: 12px;
 }
 
 #selector, .rule-group code {
@@ -119,6 +129,22 @@ legend, .catalog-list h2 {
   padding: 6px 8px;
   border-radius: 7px;
   background: var(--raised);
+}
+
+.word-rule {
+  min-width: 0;
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+
+.word-rule code {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+}
+
+.word-rule p {
+  margin-top: 4px;
+  font-size: .85rem;
 }
 
 .rule-actions {

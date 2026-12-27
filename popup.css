@@ -23,6 +23,21 @@ main {
   width: 100%;
 }
 
+#rule-kind, #keywords {
+  display: block;
+  margin: 4px 0 8px;
+}
+
+#keywords {
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.hint {
+  margin-bottom: 8px;
+  font-size: .85rem;
+}
+
 .selector-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

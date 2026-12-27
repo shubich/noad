@@ -2,6 +2,10 @@ const form = document.querySelector('#rule-form');
 const fields = document.querySelector('#rule-fields');
 const formTitle = document.querySelector('#form-title');
 const pageInput = document.querySelector('#page');
+const kindInput = document.querySelector('#rule-kind');
+const wordFields = document.querySelector('#word-fields');
+const keywordsInput = document.querySelector('#keywords');
+const selectorLabel = document.querySelector('#selector-label');
 const selectorInput = document.querySelector('#selector');
 const save = document.querySelector('#save-rule');
 const cancel = document.querySelector('#cancel-edit');
@@ -15,17 +19,35 @@ function showError(error) {
   status.textContent = `Не удалось выполнить действие: ${error.message}`;
 }
 
+function updateFormKind() {
+  const words = kindInput.value === 'words';
+  wordFields.hidden = !words;
+  keywordsInput.required = words;
+  selectorInput.required = !words;
+  selectorInput.placeholder = words ? '.card' : '.ad-banner';
+  selectorLabel.textContent = words ? 'CSS-селектор контейнера (необязательно)' : 'CSS-селектор';
+}
+
 function setEditing(rule) {
   editing = rule;
   form.reset();
   pageInput.readOnly = Boolean(rule);
+  kindInput.disabled = Boolean(rule);
+  kindInput.value = rule?.kind ?? 'css';
+  updateFormKind();
   cancel.hidden = !rule;
   formTitle.textContent = rule ? 'Редактирование правила' : 'Новое правило';
   save.textContent = rule ? 'Сохранить изменения' : 'Добавить правило';
   if (rule) {
     pageInput.value = rule.page;
-    selectorInput.value = rule.selector;
-    selectorInput.focus();
+    if (rule.kind === 'words') {
+      keywordsInput.value = rule.rule.words.join('\n');
+      selectorInput.value = rule.rule.container;
+      keywordsInput.focus();
+    } else {
+      selectorInput.value = rule.rule;
+      selectorInput.focus();
+    }
   }
 }
 
@@ -50,35 +72,53 @@ function button(label, click, className = '') {
   return element;
 }
 
+function describeRule(kind, rule) {
+  if (kind === 'css') {
+    const code = document.createElement('code');
+    code.textContent = rule;
+    return code;
+  }
+  const description = document.createElement('div');
+  description.className = 'word-rule';
+  for (const word of rule.words) {
+    const term = document.createElement('code');
+    term.textContent = word;
+    description.append(term);
+  }
+  const scope = document.createElement('p');
+  scope.className = 'muted';
+  scope.textContent = rule.container ? `По словам · контейнер ${rule.container}` : 'По словам · совпавшие ссылки';
+  description.append(scope);
+  return description;
+}
+
 async function refresh() {
   const id = ++refreshId;
   const groups = await noadRules.list();
   if (id !== refreshId) return;
 
   const content = document.createDocumentFragment();
-  for (const { key, page, selectors } of groups) {
+  for (const { page, rules } of groups) {
     const group = document.createElement('section');
     group.className = 'card rule-group';
     const title = document.createElement('h3');
     title.textContent = page;
     const entries = document.createElement('ul');
-    for (const selector of selectors) {
+    for (const { key, kind, rule } of rules) {
       const entry = document.createElement('li');
-      const code = document.createElement('code');
-      code.textContent = selector;
       const actions = document.createElement('div');
       actions.className = 'rule-actions';
       actions.append(
         button('Изменить', () => {
-          if (!fields.disabled) setEditing({ key, page, selector });
+          if (!fields.disabled) setEditing({ key, page, kind, rule });
         }),
         button('Удалить', () => void run(async () => {
-          await noadRules.remove(key, selector);
-          if (editing?.key === key && editing.selector === selector) setEditing();
+          await noadRules.remove(key, rule);
+          if (editing?.key === key && noadRules.sameRule(editing.rule, rule)) setEditing();
           return 'Правило удалено.';
         }), 'danger'),
       );
-      entry.append(code, actions);
+      entry.append(describeRule(kind, rule), actions);
       entries.append(entry);
     }
     group.append(title, entries);
@@ -91,17 +131,23 @@ async function refresh() {
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   void run(async () => {
+    const kind = kindInput.value;
+    const input = kind === 'words'
+      ? { words: keywordsInput.value, container: selectorInput.value }
+      : selectorInput.value;
     if (editing) {
-      await noadRules.update(editing.key, editing.selector, selectorInput.value);
+      await noadRules.update(editing.key, editing.rule, input);
       setEditing();
       return 'Правило обновлено.';
     }
-    const result = await noadRules.add(noadRules.keyFromUrl(pageInput.value), selectorInput.value);
-    if (!result.added) return 'Этот селектор уже добавлен.';
+    const result = await noadRules.add(noadRules.keyFromUrl(pageInput.value, kind), input);
+    if (!result.added) return kind === 'css' ? 'Этот селектор уже добавлен.' : 'Это правило уже добавлено.';
+    keywordsInput.value = '';
     selectorInput.value = '';
     return 'Правило добавлено.';
   });
 });
+kindInput.addEventListener('change', updateFormKind);
 cancel.addEventListener('click', () => setEditing());
 chrome.storage.onChanged.addListener((changes, area) => {
   if (noadRules.changed(changes, area)) void refresh().catch(showError);

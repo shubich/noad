@@ -34,7 +34,7 @@
         "https://www.onliner.by/*",
         "https://*.drive2.ru/*"
       ],
-      "js": ["rules-store.js", "content.js"],
+      "js": ["rules-store.js", "word-filter.js", "content.js"],
       "run_at": "document_start"
     },
     {

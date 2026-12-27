@@ -29,7 +29,17 @@
             <legend id="form-title">Новое правило</legend>
             <label for="page">Адрес страницы</label>
             <input id="page" type="url" placeholder="https://www.youtube.com/results" required>
-            <label for="selector">CSS-селектор</label>
+            <label for="rule-kind">Тип правила</label>
+            <select id="rule-kind">
+              <option value="css">По CSS-селектору</option>
+              <option value="words">По словам или фразам</option>
+            </select>
+            <div id="word-fields" hidden>
+              <label for="keywords">Ключевые слова и фразы</label>
+              <textarea id="keywords" rows="3" placeholder="реклама&#10;спонсорский материал" spellcheck="false"></textarea>
+              <p class="muted hint" id="word-hint">По одному слову или фразе на строку. Без селектора скрывается совпавшая ссылка, а не вся карточка.</p>
+            </div>
+            <label id="selector-label" for="selector">CSS-селектор</label>
             <input id="selector" type="text" placeholder=".ad-banner" spellcheck="false" autocomplete="off" required>
             <div class="rule-actions">
               <button id="save-rule" class="primary" type="submit">Добавить правило</button>
