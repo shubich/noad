@@ -3,8 +3,7 @@
   "name": "Noad",
   "version": "0.1.0",
   "description": "Блокирует запросы к рекламным сетям и скрывает выбранные элементы на поддерживаемых сайтах.",
-  "permissions": ["storage", "declarativeNetRequest", "scripting"],
-  "host_permissions": ["https://www.youtube.com/*"],
+  "permissions": ["storage", "declarativeNetRequest"],
   "icons": {
     "16": "icons/noad-16.png",
     "32": "icons/noad-32.png",
