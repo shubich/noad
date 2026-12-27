@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Noad",
+  "version": "0.1.0",
+  "description": "Скрывает рекламу и элементы, выбранные на сайтах Яндекса, Google и YouTube.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "action": {
+    "default_title": "Noad",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.yandex.ru/*",
+        "https://*.yandex.com/*",
+        "https://*.ya.ru/*",
+        "https://*.google.com/*",
+        "https://*.google.ru/*",
+        "https://*.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ads", "enabled": true, "path": "network-rules.json" }]
+  }
+}

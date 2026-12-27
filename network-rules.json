@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["doubleclick.net", "googlesyndication.com", "googleadservices.com", "an.yandex.ru"],
+      "initiatorDomains": ["yandex.ru", "yandex.com", "ya.ru", "google.com", "google.ru", "youtube.com"],
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "ping", "media"]
+    }
+  }
+]
