@@ -7,5 +7,22 @@
       "requestDomains": ["doubleclick.net", "googlesyndication.com", "googleadservices.com", "an.yandex.ru"],
       "excludedResourceTypes": ["main_frame"]
     }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "|https://yandex.ru/adfox/",
+      "excludedResourceTypes": ["csp_report"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "|https://avatars.mds.yandex.net/get-adfox-content/"
+    }
   }
 ]

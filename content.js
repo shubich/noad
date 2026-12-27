@@ -1,5 +1,8 @@
 (() => {
-  const builtIn = [noadWordFilter.hideSelector];
+  const builtIn = [
+    noadWordFilter.hideSelector,
+    'div[data-container-id^="adfox_"], div[id^="adfox_"], a[href^="https://yandex.ru/adfox/"]',
+  ];
   if (/(^|\.)(yandex\.(ru|com)|ya\.ru)$/.test(location.hostname)) {
     builtIn.push(
       'div[class*="AppMoneySidebarEcom_wrap__"]:has([id^="adv_"])',
