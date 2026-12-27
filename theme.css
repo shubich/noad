@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+  --background: #eff5f8;
+  --glow: #cff3ec;
+  --surface: #fff;
+  --raised: #f3f7fa;
+  --ink: #142638;
+  --muted: #4a6374;
+  --line: #cbd9e2;
+  --accent: #006451;
+  --accent-soft: #d9f6ec;
+  --primary: #087762;
+  --primary-hover: #006451;
+  --on-primary: #fff;
+  --danger: #a33442;
+  --shadow: 0 12px 32px #1b385411;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c1523;
+    --glow: #124038;
+    --surface: #141f2e;
+    --raised: #1b2a3b;
+    --ink: #edf5f9;
+    --muted: #a9bfce;
+    --line: #34495c;
+    --accent: #7de8cd;
+    --accent-soft: #173c38;
+    --primary: #63e3c3;
+    --primary-hover: #8af0d7;
+    --on-primary: #0b2b26;
+    --danger: #ffabb7;
+    --shadow: 0 12px 32px #0003;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--surface);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+button:disabled, input:disabled {
+  opacity: .56;
+  cursor: default;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.primary, .primary:not(:disabled):hover {
+  color: var(--on-primary);
+}
+
+.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.primary:not(:disabled):hover {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+}
+
+input {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--raised);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+label {
+  font-weight: 650;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  flex: none;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+}

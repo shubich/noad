@@ -1,31 +1,85 @@
-:root {
-  color-scheme: light dark;
-  font: 16px system-ui;
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 75% 0, var(--glow), transparent 52%), var(--background);
 }
 
 main {
-  max-width: 760px;
-  margin: 24px auto;
-  padding: 0 16px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 52px) clamp(14px, 4vw, 36px);
 }
 
-fieldset, .rule-group {
-  border: 1px solid GrayText;
-  border-radius: 8px;
-  padding: 12px;
-  margin: 0 0 12px;
+.catalog-header {
+  margin-bottom: 24px;
 }
 
-input, button {
-  padding: 6px 8px;
-  font: inherit;
+.catalog-header h1 {
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  line-height: 1.15;
 }
 
-input {
+.catalog-header > p {
+  margin-top: 12px;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.editor {
+  padding: 16px;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend, .catalog-list h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.editor input {
   display: block;
-  box-sizing: border-box;
-  width: 100%;
   margin: 4px 0 12px;
+}
+
+#selector, .rule-group code {
+  font-family: ui-monospace, monospace;
+}
+
+#status:not(:empty) {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--raised);
+  overflow-wrap: anywhere;
+}
+
+#rules-list {
+  display: grid;
+  gap: 12px;
+}
+
+#rules-list:not(:has(.rule-group)) {
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.rule-group {
+  overflow: hidden;
 }
 
 .rule-group h3, .rule-group code {
@@ -33,22 +87,52 @@ input {
 }
 
 .rule-group h3 {
-  font-size: 1rem;
-  margin: 0 0 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--raised);
+  font-size: .92rem;
 }
 
 .rule-group ul {
-  padding-inline-start: 24px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-group li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 14px;
 }
 
 .rule-group li + li {
-  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.rule-group code {
+  min-width: 0;
+  flex: 1 1 200px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--raised);
 }
 
 .rule-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+}
+
+.rule-actions .danger {
+  color: var(--danger);
+}
+
+@media (max-width: 700px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

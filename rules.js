@@ -41,10 +41,11 @@ async function run(action) {
   }
 }
 
-function button(label, click) {
+function button(label, click, className = '') {
   const element = document.createElement('button');
   element.type = 'button';
   element.textContent = label;
+  element.className = className;
   element.addEventListener('click', click);
   return element;
 }
@@ -57,7 +58,7 @@ async function refresh() {
   const content = document.createDocumentFragment();
   for (const { key, page, selectors } of groups) {
     const group = document.createElement('section');
-    group.className = 'rule-group';
+    group.className = 'card rule-group';
     const title = document.createElement('h3');
     title.textContent = page;
     const entries = document.createElement('ul');
@@ -75,7 +76,7 @@ async function refresh() {
           await noadRules.remove(key, selector);
           if (editing?.key === key && editing.selector === selector) setEditing();
           return 'Правило удалено.';
-        })),
+        }), 'danger'),
       );
       entry.append(code, actions);
       entries.append(entry);

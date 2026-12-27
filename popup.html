@@ -3,19 +3,32 @@
 <head>
   <meta charset="utf-8">
   <title>Noad</title>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="popup.css">
   <script src="popup.js" defer></script>
 </head>
 <body>
-  <h1>Noad</h1>
-  <button id="pick" disabled>Скрыть элемент на странице</button>
-  <form id="selector-form">
-    <label for="selector">CSS-селектор</label>
-    <input id="selector" type="text" placeholder=".ad-banner" spellcheck="false" autocomplete="off" disabled>
-    <button id="add-selector" type="submit" disabled>Добавить селектор</button>
-  </form>
-  <button id="undo" disabled>Отменить последнее скрытие</button>
-  <button id="open-rules">Каталог правил</button>
-  <p id="status" role="status">Проверяем страницу…</p>
+  <header class="brand">
+    <img src="icons/noad-48.png" width="44" height="44" alt="">
+    <div>
+      <p class="eyebrow">Блокировка рекламы</p>
+      <h1>Noad</h1>
+    </div>
+  </header>
+  <main class="card">
+    <button id="pick" class="primary" disabled>Скрыть элемент на странице</button>
+    <form id="selector-form">
+      <label for="selector">CSS-селектор</label>
+      <div class="selector-row">
+        <input id="selector" type="text" placeholder=".ad-banner" spellcheck="false" autocomplete="off" disabled>
+        <button id="add-selector" type="submit" aria-label="Добавить селектор" disabled>Добавить</button>
+      </div>
+    </form>
+    <p id="status" class="muted" role="status">Проверяем страницу…</p>
+  </main>
+  <footer>
+    <button id="undo" disabled>Отменить последнее скрытие</button>
+    <button id="open-rules">Каталог правил <span aria-hidden="true">↗</span></button>
+  </footer>
 </body>
 </html>

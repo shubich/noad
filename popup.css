@@ -1,33 +1,55 @@
-:root {
-  color-scheme: light dark;
-  font: 14px system-ui;
+body {
+  width: 350px;
+  padding: 14px;
+  background: radial-gradient(ellipse at 92% 0, var(--glow), transparent 55%), var(--background);
 }
 
-body {
-  margin: 12px;
-  width: 240px;
+.brand {
+  margin: 2px 2px 14px;
 }
 
 h1 {
-  font-size: 16px;
-  margin: 0 0 10px;
+  font-size: 1.65rem;
+  line-height: 1.15;
 }
 
-button {
-  display: block;
+main {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+#pick {
   width: 100%;
-  margin: 6px 0;
-  padding: 6px 8px;
 }
 
-form input {
-  box-sizing: border-box;
-  width: 100%;
-  margin-top: 4px;
-  padding: 6px 8px;
-  font: inherit;
+.selector-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  margin-top: 5px;
 }
 
-p {
-  margin: 10px 0 0;
+#selector {
+  font-family: ui-monospace, monospace;
+}
+
+#status {
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+footer button {
+  font-size: .85rem;
+}
+
+#open-rules {
+  color: var(--accent);
 }
