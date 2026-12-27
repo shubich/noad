@@ -21,6 +21,9 @@
     hideSponsoredRecommendations();
     autoSkipYouTubeAds();
   }
+  if (/(^|\.)drive2\.ru$/.test(location.hostname)) {
+    builtIn.push('div.yandex_rtb_R-A-142545-103[id^="yandex_rtb_"]');
+  }
   const sheet = new CSSStyleSheet();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 

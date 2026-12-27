@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Noad",
   "version": "0.1.0",
-  "description": "Блокирует запросы к рекламным сетям и скрывает выбранные элементы на Яндексе, Google, YouTube и Onlíner.",
+  "description": "Блокирует запросы к рекламным сетям и скрывает выбранные элементы на поддерживаемых сайтах.",
   "permissions": ["storage", "declarativeNetRequest", "scripting"],
   "host_permissions": ["https://www.youtube.com/*"],
   "action": {
@@ -18,7 +18,8 @@
         "https://*.google.com/*",
         "https://*.google.ru/*",
         "https://*.youtube.com/*",
-        "https://www.onliner.by/*"
+        "https://www.onliner.by/*",
+        "https://*.drive2.ru/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
