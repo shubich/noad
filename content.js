@@ -15,7 +15,10 @@
       'ytd-promoted-sparkles-web-renderer',
       'ytd-search ytd-search-pyv-renderer',
       'ytd-rich-item-renderer:has(> ytd-ad-slot-renderer)',
+      'ytd-watch-flexy :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer):has(.ytwVideoDisplayFullLayoutViewModelHostWatchNextGrid)',
+      'ytd-watch-flexy #related [data-noad-sponsored]',
     );
+    hideSponsoredRecommendations();
   }
   const sheet = new CSSStyleSheet();
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
@@ -44,6 +47,50 @@
     hide(builtIn);
     void refresh().catch(report);
   });
+
+  function hideSponsoredRecommendations() {
+    const regionSelector = 'ytd-watch-flexy #related';
+    const badgeSelector = 'ad-badge-view-model, badge-shape .ytBadgeShapeText, ytd-badge-supported-renderer .badge';
+    const cardSelector = 'ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-rich-item-renderer, ytd-compact-video-renderer, yt-lockup-view-model';
+    const marker = 'data-noad-sponsored';
+    let region = document.querySelector(regionSelector);
+    let hiddenCards = new Set();
+    let pending = false;
+
+    function update() {
+      pending = false;
+      region = document.querySelector(regionSelector);
+      const nextHidden = new Set();
+      for (const badge of region?.querySelectorAll(badgeSelector) ?? []) {
+        if (badge.textContent.trim().toLowerCase() !== 'реклама') continue;
+        let card = badge.closest(cardSelector);
+        if (!card || !region.contains(card)) continue;
+        for (let outer = card.parentElement?.closest(cardSelector);
+          outer && region.contains(outer); outer = outer.parentElement?.closest(cardSelector)) {
+          card = outer;
+        }
+        nextHidden.add(card);
+        if (!hiddenCards.has(card)) card.setAttribute(marker, '');
+      }
+      for (const card of hiddenCards) {
+        if (!nextHidden.has(card)) card.removeAttribute(marker);
+      }
+      hiddenCards = nextHidden;
+    }
+
+    const observer = new MutationObserver((records) => {
+      if (pending) return;
+      const previousRegion = region;
+      if (!region?.isConnected) region = document.querySelector(regionSelector);
+      if (region === previousRegion && !records.some(({ target }) => region?.contains(target))) return;
+      pending = true;
+      requestAnimationFrame(update);
+    });
+    observer.observe(document, {
+      childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'],
+    });
+    update();
+  }
 
   function selectorFor(element) {
     const parts = [];
